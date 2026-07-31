@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sazzad M Rahman</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #0a0a0f;
+            --secondary-bg: #1a1a24;
+            --accent-color: #e94560;
+            --text-light: #f5f5f7;
+            --text-muted: #a0a0b0;
+            --gold: #d4af37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--accent-color);
+            opacity: 0.4;
+            animation: floatUp 15s linear infinite;
+            font-size: 20px;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--accent-color);
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            background: radial-gradient(circle at center, #1a1a24 0%, #0a0a0f 100%);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--text-light), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInDown 2s ease-out;
+        }
+
+        .hero h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+            animation: fadeInUp 2s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: fadeInUp 2.5s ease-out;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            color: var(--accent-color);
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 50px;
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--text-light);
+        }
+
+        .section-title span {
+            color: var(--accent-color);
+            font-style: italic;
+        }
+
+        /* Video Section */
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(233, 69, 96, 0.2);
+            position: relative;
+        }
+
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+
+        .video-message {
+            text-align: center;
+            margin-top: 30px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        /* Letter Section */
+        .letter-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(26, 26, 36, 0.6);
+            padding: 50px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .letter-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            min-height: 200px;
+        }
+
+        .signature {
+            margin-top: 30px;
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--accent-color);
+        }
+
+        /* Reasons Section */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .reason-card {
+            background: rgba(26, 26, 36, 0.8);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.4s, box-shadow 0.4s;
+            border: 1px solid transparent;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 20px rgba(233, 69, 96, 0.2);
+        }
+
+        .reason-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .reason-text {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Cake Section */
+        .cake-container {
+            text-align: center;
+            position: relative;
+        }
+
+        .cake {
+            position: relative;
+            width: 250px;
+            height: 200px;
+            margin: 0 auto 50px;
+            cursor: pointer;
+        }
+
+        .plate {
+            width: 270px;
+            height: 10px;
+            background: #ddd;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -10px;
+            left: -10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px;
+        }
+
+        .layer-top {
+            width: 180px;
+            height: 60px;
+            background: #ffb3c1;
+            top: 20px;
+            box-shadow: inset 0 -10px 0 rgba(0,0,0,0.1);
+        }
+
+        .layer-bottom {
+            width: 220px;
+            height: 80px;
+            background: #ff8fa3;
+            top: 80px;
+            box-shadow: inset 0 -10px 0 rgba(0,0,0,0.1);
+        }
+
+        .candle {
+            position: absolute;
+            width: 10px;
+            height: 40px;
+            background: linear-gradient(to bottom, #fff 0%, #fff 50%, var(--accent-color) 50%, var(--accent-color) 100%);
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+
+        .flame {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 25px;
+            background: var(--gold);
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 20px var(--gold), 0 0 40px #ff9b3d;
+            animation: flicker 0.5s infinite alternate;
+            transform-origin: center bottom;
+        }
+
+        .flame.out {
+            opacity: 0;
+            transform: translateX(-50%) scale(0);
+            transition: all 0.5s;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) rotate(-2deg) scale(1); }
+            100% { transform: translateX(-50%) rotate(2deg) scale(1.1); }
+        }
+
+        .wish-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--text-light);
+            margin-top: 20px;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .wish-text.show {
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--secondary-bg);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            z-index: 1;
+            position: relative;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        .heart-icon {
+            color: var(--accent-color);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .hero h2 { font-size: 1.8rem; }
+            section { padding: 60px 20px; }
+            nav { padding: 15px 20px; }
+            .nav-links a { margin-left: 15px; font-size: 0.8rem; }
+            .letter-container { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Hearts -->
+    <div class="hearts-bg" id="heartsContainer"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">Sazzad & Samia</div>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#video">Our Video</a>
+            <a href="#letter">My Letter</a>
+            <a href="#reasons">Why You</a>
+            <a href="#cake">Make a Wish</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="hero">
+        <p>On this special day, I celebrate you...</p>
+        <h1>Happy Birthday</h1>
+        <h2>Sazzad M Rahman</h2>
+        <p>My Love, My Husband, My Everything</p>
+        <div class="scroll-indicator">⌄</div>
+    </header>
+
+    <!-- Video Section -->
+    <section id="video">
+        <h2 class="section-title">A Little <span>Surprise</span> For You</h2>
+        <div class="video-container">
+            <!-- Replace 'sazzad-video.mp4' with your actual video file name -->
+            <video controls poster="video.mp4">
+                <source src="video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <p class="video-message">Every moment with you is a treasure. The boy in this video is my whole world.</p>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section id="letter">
+        <h2 class="section-title">A Letter From My <span>Heart</span></h2>
+        <div class="letter-container">
+            <div class="letter-text" id="typewriter">
+                <p>My dearest Sazzad,</p>
+                <br>
+                <p>Another year has passed, and I find myself falling even more in love with you. You are not just my husband; you are my best friend, my confidant, and the safest place I have ever known.</p>
+                <br>
+                <p>I still remember the first time I saw the boy who would eventually become my entire universe. Seeing you celebrate another year of life fills my heart with so much gratitude. Gratitude for your birth, for your existence, and for the day our paths crossed.</p>
+                <br>
+                <p>May this year bring you all the success, happiness, and peace you deserve. I promise to be by your side, holding your hand through it all. Happy Birthday, my love.</p>
+            </div>
+            <div class="signature">Forever yours,<br>Samia Zabed</div>
+        </div>
+    </section>
+
+    <!-- Reasons Section -->
+    <section id="reasons">
+        <h2 class="section-title">Reasons Why I <span>Adore</span> You</h2>
+        <div class="reasons-grid">
+            <div class="reason-card">
+                <span class="reason-number">01</span>
+                <p class="reason-text">The way you support me even at my worst, it lights up my darkest days.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-number">02</span>
+                <p class="reason-text">How you make me feel inspire when I'm in need of you.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-number">03</span>
+                <p class="reason-text">The kindness in your heart. You are a good man, Sazzad, and I am so proud to be your wife.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-number">04</span>
+                <p class="reason-text">The little things you do without realizing—how you listen, how you laugh, how you love me.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Cake Section -->
+    <section id="cake">
+        <h2 class="section-title">Make A <span>Wish</span>, My Love</h2>
+        <div class="cake-container">
+            <div class="cake" id="birthdayCake" onclick="blowCandle()">
+                <div class="candle">
+                    <div class="flame" id="flame"></div>
+                </div>
+                <div class="layer layer-top"></div>
+                <div class="layer layer-bottom"></div>
+                <div class="plate"></div>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Click the cake to blow out the candle!</p>
+            <div class="wish-text" id="wishText">I love you, Sazzad. Happy Birthday!</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with <span class="heart-icon">&hearts;</span> by Samia Zabed, exclusively for Sazzad M Rahman.</p>
+        <p>&copy; <span id="year"></span> Our Love Story</p>
+    </footer>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Create floating hearts background
+        const heartsContainer = document.getElementById('heartsContainer');
+        const heartSymbols = ['♥', '❤', '💖', '💗'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 5 + 10 + 's';
+            
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 15000);
+        }
+
+        setInterval(createHeart, 500);
+
+        // Interactive Cake
+        let candleBlown = false;
+        function blowCandle() {
+            if (!candleBlown) {
+                const flame = document.getElementById('flame');
+                const wishText = document.getElementById('wishText');
+                
+                flame.classList.add('out');
+                wishText.classList.add('show');
+                candleBlown = true;
+                
+                // Play a little wish sound or trigger confetti here if desired
+            }
+        }
+
+        // Smooth scroll reveal for sections (optional enhancement)
+        const sections = document.querySelectorAll('section');
+        const options = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, options);
+
+        sections.forEach(section => {
+            section.style.opacity = 0;
+            section.style.transform = 'translateY(50px)';
+            section.style.transition = 'opacity 1s ease-out, transform 1s ease-out';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
